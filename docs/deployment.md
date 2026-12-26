@@ -91,7 +91,7 @@ Vite emits hashed assets under `/assets/*`. Keep `public/_headers` so Cloudflare
 - Live app: `https://merge.monroes.space`
 - Friendly entry point: `https://monroes.space/merge`
 - Cloudflare Pages project: `splat-align-workbench`
-- GitHub repo: `StoneHub/splat-align-workbench`
+- GitHub repo: `SplatsFactory/splat-align-workbench`
 - Public V1 artifacts: primary Merged PLY plus companion Alignment session JSON
 
 Next:

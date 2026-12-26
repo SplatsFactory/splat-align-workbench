@@ -46,7 +46,7 @@ Deploy the current branch manually with:
 npm run deploy:pages
 ```
 
-Keep `VITE_ANALYTICS_ENDPOINT` unset in local and production environments. Issue [#8](https://github.com/StoneHub/splat-align-workbench/issues/8) tracks the proof required before outbound collection can be enabled.
+Keep `VITE_ANALYTICS_ENDPOINT` unset in local and production environments. Issue [#8](https://github.com/SplatsFactory/splat-align-workbench/issues/8) tracks the proof required before outbound collection can be enabled.
 
 The current renderer uses PlayCanvas `gsplat` components for local PLY loading, independent viewer navigation, overlay preview, and depth-buffer world picking. Its declarative scene contract makes replacement latest-call-wins and keeps the last committed scene visible if a new asset fails to load. The Overlay renders target/source Landmark crosses, residual vectors, selected-pair emphasis, and outlier emphasis. Viewer resize, stale picks, pending loads, and teardown are explicit lifecycle behavior.
 
