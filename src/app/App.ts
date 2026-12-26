@@ -96,6 +96,7 @@ export function createApp(root: HTMLElement): () => void {
     ? { kind: 'record-pick', side: 'source', point: event.worldPosition }
     : { kind: 'pick-missed', side: 'source' }));
 
+  const chosenFileLoaders: Array<() => void> = [];
   root.querySelectorAll<HTMLInputElement>('[data-file-input]').forEach(input => {
     const loadChosenFile = () => {
       const side = input.dataset.fileInput as SplatSide;
@@ -103,8 +104,7 @@ export function createApp(root: HTMLElement): () => void {
       if (file) void executeAndRender({ kind: 'load-splat', side, file });
     };
     input.addEventListener('change', loadChosenFile, { signal: appListeners.signal });
-    // The page is usable before this code arrives, so a file may already be chosen.
-    loadChosenFile();
+    chosenFileLoaders.push(loadChosenFile);
   });
 
   root.querySelector<HTMLInputElement>('[data-control-sensitivity]')?.addEventListener('input', event => {
@@ -151,7 +151,12 @@ export function createApp(root: HTMLElement): () => void {
     }
   }, { signal: appListeners.signal });
 
-  void executeAndRender({ kind: 'set-control-sensitivity', value: DEFAULT_CONTROL_SENSITIVITY });
+  // The page is on screen before this code arrives, so the slider may have moved and files may already be chosen.
+  void executeAndRender({
+    kind: 'set-control-sensitivity',
+    value: Number(root.querySelector<HTMLInputElement>('[data-control-sensitivity]')?.value ?? DEFAULT_CONTROL_SENSITIVITY)
+  });
+  chosenFileLoaders.forEach(load => load());
 
   return () => {
     if (disposed) return;
