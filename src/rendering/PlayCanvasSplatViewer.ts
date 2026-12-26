@@ -9,6 +9,7 @@ import {
   type GSplatComponent
 } from 'playcanvas';
 import type { Vec3 } from '../domain/sim3';
+import { clampControlSensitivity, DEFAULT_CONTROL_SENSITIVITY } from './controlSensitivity';
 import { buildOverlayDiagnosticLines, type DiagnosticLineStyle } from './OverlayDiagnostics';
 import { PlayCanvasSceneStore, type PlayCanvasLayerSpec } from './PlayCanvasSceneStore';
 import { transformedCloud } from './splatData';
@@ -40,10 +41,6 @@ const diagnosticColors: Record<DiagnosticLineStyle, Color> = {
   outlier: outlierColor,
   selected: selectedColor
 };
-
-export const DEFAULT_CONTROL_SENSITIVITY = 0.65;
-const MIN_CONTROL_SENSITIVITY = 0.15;
-const MAX_CONTROL_SENSITIVITY = 2.5;
 
 const keyCodes = new Set([
   'KeyW',
@@ -77,12 +74,6 @@ const vecNormalize = (v: Vec3, fallback: Vec3): Vec3 => {
   return [v[0] / length, v[1] / length, v[2] / length];
 };
 const toPcVec3 = (v: Vec3): PcVec3 => new PcVec3(v[0], v[1], v[2]);
-
-const clampControlSensitivity = (value: number): number => Math.min(MAX_CONTROL_SENSITIVITY, Math.max(MIN_CONTROL_SENSITIVITY, value));
-
-export function controlSensitivityLabel(value: number): string {
-  return `${clampControlSensitivity(value).toFixed(2)}x`;
-}
 
 export function wheelZoomFactor(deltaY: number, controlSensitivity = DEFAULT_CONTROL_SENSITIVITY): number {
   const direction = deltaY > 0 ? 1 : -1;

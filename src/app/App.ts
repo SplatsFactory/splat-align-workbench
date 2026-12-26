@@ -1,7 +1,7 @@
 import { createAnalyticsProvider } from '../analytics/analytics';
 import { landmarkModeCopy } from '../domain/alignmentMode';
-import { controlSensitivityLabel, DEFAULT_CONTROL_SENSITIVITY, PlayCanvasSplatViewer, wheelZoomFactor } from '../rendering/PlayCanvasSplatViewer';
-import { createAppMarkup } from './appMarkup';
+import { controlSensitivityLabel, DEFAULT_CONTROL_SENSITIVITY } from '../rendering/controlSensitivity';
+import { PlayCanvasSplatViewer, wheelZoomFactor } from '../rendering/PlayCanvasSplatViewer';
 import {
   createWorkbenchController,
   type DownloadAdapter,
@@ -47,8 +47,8 @@ const fileLabel = (snapshot: WorkbenchSnapshot, side: SplatSide): string => {
   return splat ? `${splat.displayName} · ${splat.vertexCount.toLocaleString()} splats` : 'No file loaded';
 };
 
+/** Wires up the markup that main.ts has already put in `root`. */
 export function createApp(root: HTMLElement): () => void {
-  root.innerHTML = createAppMarkup();
   const appListeners = new AbortController();
   let disposed = false;
 
@@ -97,11 +97,14 @@ export function createApp(root: HTMLElement): () => void {
     : { kind: 'pick-missed', side: 'source' }));
 
   root.querySelectorAll<HTMLInputElement>('[data-file-input]').forEach(input => {
-    input.addEventListener('change', () => {
+    const loadChosenFile = () => {
       const side = input.dataset.fileInput as SplatSide;
       const file = input.files?.[0];
       if (file) void executeAndRender({ kind: 'load-splat', side, file });
-    }, { signal: appListeners.signal });
+    };
+    input.addEventListener('change', loadChosenFile, { signal: appListeners.signal });
+    // The page is usable before this code arrives, so a file may already be chosen.
+    loadChosenFile();
   });
 
   root.querySelector<HTMLInputElement>('[data-control-sensitivity]')?.addEventListener('input', event => {
