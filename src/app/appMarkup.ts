@@ -1,4 +1,4 @@
-import { controlSensitivityLabel, DEFAULT_CONTROL_SENSITIVITY } from '../rendering/PlayCanvasSplatViewer';
+import { controlSensitivityLabel, DEFAULT_CONTROL_SENSITIVITY } from '../rendering/controlSensitivity';
 
 export function createAppMarkup(): string {
   return `

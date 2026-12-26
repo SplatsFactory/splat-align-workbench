@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { controlSensitivityLabel, navigationMoveStep, wheelZoomFactor } from './PlayCanvasSplatViewer';
+import { controlSensitivityLabel } from './controlSensitivity';
+import { navigationMoveStep, wheelZoomFactor } from './PlayCanvasSplatViewer';
 
 describe('navigationMoveStep', () => {
   it('keeps close-range keyboard movement proportional to zoom distance', () => {
