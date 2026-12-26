@@ -34,7 +34,7 @@ export function createAppMarkup(): string {
         <p class="lede" data-mode-lede>Merge two local splats by matching shared landmarks.</p>
         <nav class="project-links" aria-label="Project links">
           <a href="https://monroes.info" target="_blank" rel="noreferrer">MonroeS.info</a>
-          <a href="https://github.com/StoneHub/splat-align-workbench" target="_blank" rel="noreferrer">GitHub source</a>
+          <a href="https://github.com/SplatsFactory/splat-align-workbench" target="_blank" rel="noreferrer">GitHub source</a>
         </nav>
         <div class="mode-row" role="group" aria-label="Alignment mode">
           <button data-alignment-mode="overlap" type="button" class="active">Overlap Align</button>

@@ -123,7 +123,7 @@ docs/superpowers/plans/2026-06-14-splat-align-workbench.md
 
 ### Issue tracker
 
-Track work in GitHub Issues for `StoneHub/splat-align-workbench`. See `docs/agents/issue-tracker.md`.
+Track work in GitHub Issues for `SplatsFactory/splat-align-workbench`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
