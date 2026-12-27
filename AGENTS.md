@@ -100,7 +100,7 @@ Monroe's development runs on Monroe's own hardware. These rules hold for any age
 | `npm ci`, `npm run test` (vitest), `npm run build` (tsc + vite), lint | GitHub-hosted `ubuntu-latest` through `.github/workflows/ci.yml`. This repo is public, so those runs are free and spend no quota. Do not move it to a self-hosted runner while the repo is public (see Hard rules) | live |
 | Local iteration (`npm run dev`, tests while editing) | the agent's own sandbox or container, or the dev machine, with `node_modules`, `.vite` and `dist` inside the repo checkout (all gitignored) | live |
 | Browser rendering and GPU checks on real splats | a real browser on real hardware, never a headless run in a shared container, when a number or a visual result is being claimed | live |
-| Deploy (`npm run deploy:pages`, Cloudflare Pages) | manual, run by Monroe | live |
+| Deploy (Cloudflare Pages) | automatic on every push to `main` (`.github/workflows/deploy.yml`, working since 2026-12-27); by hand with `npm run deploy:pages`, run by Monroe | live |
 
 ### Hard rules
 
