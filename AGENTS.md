@@ -37,7 +37,7 @@ Download merged PLY and session JSON
 ## Product Principles
 
 - Splat files stay local in the browser by default.
-- Product usage analytics are intentional from day one.
+- Usage events are kept in the page's memory. Nothing is sent, and `VITE_ANALYTICS_ENDPOINT` stays unset until [#8](https://github.com/SplatsFactory/splat-align-workbench/issues/8) is settled.
 - Training-data contribution is opt-in and separate from usage analytics.
 - Do not add manual move/rotate/scale controls to the MVP. The point is to avoid manual transform work.
 - Export a merged target-plus-aligned-source PLY as the primary artifact.
@@ -47,7 +47,7 @@ Download merged PLY and session JSON
 
 ## Data Boundaries
 
-Always-on analytics may include:
+If sending is ever turned on, it may include:
 
 ```text
 session started
