@@ -33,6 +33,7 @@ check_redirect() {
   printf '%s: ok\n' "$name"
 }
 
-check_status "Cloudflare Pages default domain" "https://splat-align-workbench.pages.dev" "200"
-check_status "Primary product domain" "https://merge.monroes.space" "200"
-check_redirect "Main-site discovery redirect" "https://monroes.space/merge" "302" "https://merge.monroes.space"
+check_redirect "Cloudflare Pages default domain" "https://splat-align-workbench.pages.dev" "301" "https://tools.monroes.space/merge"
+check_redirect "Primary product domain" "https://merge.monroes.space" "301" "https://tools.monroes.space/merge"
+check_status "Replacement Merge v2 tool" "https://tools.monroes.space/merge" "200"
+check_redirect "Main-site discovery redirect" "https://monroes.space/merge" "302" "https://tools.monroes.space/merge"
